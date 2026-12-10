@@ -114,3 +114,16 @@ Grant: "build a way to work the Ollama droplet to do better and be available", a
   Ollama starts on a real request and stops after 3 idle minutes; health checks don't start it.
   Log: ~/Library/Logs/GWS Business Suite/ollama-gate.log. Camera Watch (moondream, every 10 min)
   is the one recurring job left on the Mac.
+
+## 10-12-26: hourly OOM kills (prompt cache)
+
+- Found (read-only, through the web droplet): Ollama OOM-killed 30 times on 09/10-12-26, about once
+  an hour; each time the `sentinelgpt` llama-server held 6.6-7.0 GB anon RSS (starts ~3.6 GB). Ollama
+  0.40.15 runs llama.cpp's llama-server, whose host prompt cache (`--cache-ram`) defaults to
+  8192 MiB, above MemoryMax=7G. Its log: "cache state: 4 prompts, 723 MiB (limits: 8192 MiB)",
+  growing 60-280 MiB per new background prompt. The watchdog logged nothing: systemd restarts
+  after an OOM kill within 3 s.
+- [x] `setup-ai-droplet.sh`: `Environment=LLAMA_ARG_CACHE_RAM=1024`; preloads `sentinelgpt` instead
+      of `llama3.2` (a second runner of the same weights, the 04-12-26 cause). `AiDropletSetupTests`.
+- [ ] Apply on gws-ai (needs Grant's OK), then check the runner log shows `limits: 1024.000 MiB` and
+      `journalctl -u ollama | grep -c oom-kill` stops rising.
