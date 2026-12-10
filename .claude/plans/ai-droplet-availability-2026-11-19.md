@@ -125,5 +125,6 @@ Grant: "build a way to work the Ollama droplet to do better and be available", a
   after an OOM kill within 3 s.
 - [x] `setup-ai-droplet.sh`: `Environment=LLAMA_ARG_CACHE_RAM=1024`; preloads `sentinelgpt` instead
       of `llama3.2` (a second runner of the same weights, the 04-12-26 cause). `AiDropletSetupTests`.
-- [ ] Apply on gws-ai (needs Grant's OK), then check the runner log shows `limits: 1024.000 MiB` and
-      `journalctl -u ollama | grep -c oom-kill` stops rising.
+- [x] Applied on gws-ai 10-12-26 17:22 UTC with Grant's OK (no `--prune`). Runner environment has
+      LLAMA_ARG_CACHE_RAM=1024; log shows `limits: 1024.000 MiB`. After 20 min: cache 6 prompts,
+      903 MiB (held at the cap), runner RSS 4.0 GB, service 5.5 GB of 7G, 0 OOM kills (had been ~hourly).
