@@ -56,3 +56,17 @@ login page without a return destination. The Mac guard blocked the public root.
 - [x] Deployed in 3b51e45d (deploy passed). The live login page now carries each workspace's
   home as its return destination (checked with each app's user agent on 04-12-26).
 - [ ] Grant: sign in once in each installed app after rebuilding with `open gws`.
+
+### Staying signed in across relaunches (10-12-26)
+
+Every Mac app asked for the password each time it was relaunched. The staff cookie was
+session-only, with no `Expires`, and WebKit drops those when an app quits.
+
+- [x] `PortalSessionCookie` marks the sign-in persistent (`OnSigningIn`), so the cookie expires
+  8 hours after sign-in. The fixed 8-hour limit, with no sliding renewal, is unchanged.
+  `PortalSessionCookieTests` now asserts the expiry.
+- [x] Main Mac app: skips the device-secret username and password prompts while an unexpired
+  `.AspNetCore.Cookies` cookie for the server exists.
+- [ ] Grant: after deploy and `open gws`, sign in once in each app, quit it, and relaunch.
+  Expect no sign-in. Cookies issued before the deploy are still session-only, so the first
+  sign-in after the update is needed.
