@@ -44,7 +44,7 @@ Grant: "build a way to work the Ollama droplet to do better and be available", a
       every OllamaService path (generate, stream, warm, chat via `OllamaChatPayload.Build(numCtx)`);
       matches the droplet's OLLAMA_CONTEXT_LENGTH and sentinelgpt num_ctx. Largest prompts seen
       ~2,400 tokens. Test: `EveryRequest_ShouldAskForThePinnedContext_SoOllamaNeverReloadsTheModel`.
-- [ ] After deploy: runner starts stop (`journalctl -u ollama | grep -c "starting llama-server"`),
+- [x] After deploy: runner starts stop (`journalctl -u ollama | grep -c "starting llama-server"`),
       World News reads finish, Today shows today's stories, future-dated reports gone.
 
 ## 19-11-26 afternoon: SentinelGPT slow in World News (Grant)
@@ -62,7 +62,7 @@ Grant: "build a way to work the Ollama droplet to do better and be available", a
   repeats the warning hourly with what to check (`AMacThatStaysDown_ShouldBeReportedAgainEveryHour`).
 - Note: `--prune` on 19-11 also removed the droplet's `sentinelgpt-gemma4` copy (6.3 GB, couldn't fit
   in RAM alongside the rest); the Mac has gemma4.
-- [ ] After deploy: Mac handles summaries/hot takes/overviews; droplet generate failures stop.
+- [x] After deploy: Mac handles summaries/hot takes/overviews; droplet generate failures stop.
 
 ## 19-11-26: Mac first, droplet only as backup (hardened)
 
@@ -128,3 +128,5 @@ Grant: "build a way to work the Ollama droplet to do better and be available", a
 - [x] Applied on gws-ai 10-12-26 17:22 UTC with Grant's OK (no `--prune`). Runner environment has
       LLAMA_ARG_CACHE_RAM=1024; log shows `limits: 1024.000 MiB`. After 20 min: cache 6 prompts,
       903 MiB (held at the cap), runner RSS 4.0 GB, service 5.5 GB of 7G, 0 OOM kills (had been ~hourly).
+
+10-12-26 21:30 check: no OOM kill since 16:50 (cap applied ~17:20); last runner start 17:31; World News reads finish every ~5 minutes. The "Mac handles summaries" item is superseded by the 04-12-26 rule: background work goes to the droplet first.

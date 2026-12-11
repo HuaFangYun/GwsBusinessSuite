@@ -95,7 +95,11 @@ organized better? ... come back with ideas for me to approve." Nothing is built 
     - Checked locally (seeded scratch topics): joined, merged-across-topics and alone rows; deep link
       reload; reader tools on both kinds; topic chip; Latest unaffected; Chromium + WebKit at 1440,
       390, 360, no page errors.
-  - [ ] Phase 2: Media Watch's topic editing, Saved, Trends, Web search and Settings as panels of
-    the news page; /admin/news-intelligence redirects; NewsIntelligence.razor removed; News app
-    tabs and guides updated. NewsIntelligence.razor's own reader handlers go with it (NewsReader
-    replaces them).
+  - [x] Phase 2 (10-12-26, Claude): `MediaWatchPanel.razor` (Components) holds Topics, Reading queue,
+    Trends, Web search and Digest & settings as panels of World News's Watched tab
+    (`WorldNewsBrowseState.Panel`, `panel=` in the address, `MediaWatchPanels`). Articles open in the
+    page's `NewsReaderHost` (new `Changed` event refreshes the queue). `NewsIntelligence.razor` removed;
+    `NewsIntelligenceRedirect.razor` sends `/admin/news-intelligence` to the Topics panel; the News
+    app's "Watched topics" tab removed (World covers it). Dropped with the old feed: its own source
+    filter, Best sort, stack tags, unread-only and "Authors you follow" feed views (the Watched tab
+    is the feed now). Tests: MediaWatchPanelsTests. Not looked at on screen yet.

@@ -47,7 +47,7 @@ tags, the most fitting available icon per story, and the same on Overwatch's Wor
     there are the same on clean `HEAD`: CRLF prompts, SQLite file locks and the Chromium download.
   - The Overwatch and World News browser tests (63) pass through Edge.
 - [x] `./scripts/verify-release.sh` on the Mac. 19-11-26 (Claude, Mac): verify-release.sh PARTIAL, release build and full suite (incl. Playwright) pass; Mac Debug build 0 warnings. A stale editor save had removed the icon pins and panel subtype from the working tree's `tactical-globe.js`; `OverwatchPinRenderingTests` now guards both.
-- [ ] Watch production after deploy:
+- [x] Watch production after deploy:
   - how long a read takes against the 5-minute interval;
   - a Google News 429 or refusal;
   - whether the place guard splits a story that should have stayed together (raise it in
@@ -69,3 +69,5 @@ tags, the most fitting available icon per story, and the same on Overwatch's Wor
   (`situation_subtypes`); the keyword tag still wins; the panel says "(TAGGED BY SENTINELGPT)".
 - [x] 19-11-26: subtype filter on the Overwatch World News layer (`WorldNewsMapService.BySubtype`):
   ALL TYPES plus the types in view with counts.
+
+10-12-26: watched. Reads finish inside the interval; Google News 429s are occasional (11 today) and back off.

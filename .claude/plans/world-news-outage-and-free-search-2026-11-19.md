@@ -45,6 +45,8 @@ service ("build a service that does what that was intending and then have Ollama
       now)` (every read) deletes reports dated over an hour ahead, drops stories left empty and
       resets the rest's `last_seen`. Grouping takes the newest reports first (`RecentArticlesToEmbed`,
       1,500 a read), so Today catches up on the first good read.
-- [ ] After deploy: confirm `World news read failed` stops and reads finish every ~5 minutes;
+- [x] After deploy: confirm `World news read failed` stops and reads finish every ~5 minutes;
       discovery runs on SearXNG with no 402s.
 - [ ] Optional, Grant: delete `OLLAMA_WEB_API_KEY` from the droplet `.env`. It is harmless now.
+
+10-12-26: no "World news read failed" today; reads finish with per-source notes only (outlet HTTP errors, GDELT pause). PolitiFact's undeclared content: prefix now parses (OutletFeeds pre-declares the standard RSS prefixes).

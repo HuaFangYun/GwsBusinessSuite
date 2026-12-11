@@ -78,6 +78,8 @@ IMAP/SMTP. They will not be represented by controls that silently do nothing on 
   horizontal chips, the account switcher collapses to its avatar, inbox tabs remain an equal
   five-column grid, and signature/attachment confirmations are validated as true modal overlays.
   Final phone proof: `output/playwright/mail-market-parity-phone-final.png`.
-- [ ] Durable scheduled-send queue and management UI.
-- [ ] Durable snooze/wake queue and management UI.
-- [ ] Queue tests, migration, guide, responsive proof and release gate.
+- [x] Durable scheduled-send queue and management UI.
+- [x] Durable snooze/wake queue and management UI.
+- [x] Queue tests, migration, guide, responsive proof and release gate.
+
+10-12-26: found built (migration 20261122151549_AddMailSchedulingAndSnooze, MailService, Mail.razor); the boxes were never ticked.

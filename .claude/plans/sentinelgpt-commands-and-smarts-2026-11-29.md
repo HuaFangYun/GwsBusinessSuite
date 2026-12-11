@@ -134,8 +134,11 @@ then 4, then 5 and 6.
 
 ## Next
 
-- [ ] **Smarter models and a smarter assistant**: `sentinelgpt-model-intelligence-2026-11-29.md`
+- [x] **Smarter models and a smarter assistant**: `sentinelgpt-model-intelligence-2026-11-29.md`
   (proposal, 29-11-26). Part A, the models: every installed model joins in, a scorecard per Mac, Auto
   model choice, thinking when it pays, right-sized context. Part B, the assistant: look things up first,
   recall by meaning, check answers against sources, learn from misses, ask from anywhere on the Mac,
   standing "tell me when" questions, knows who and what you mean. Waiting for Grant's go.
+
+10-12-26: the model-intelligence plan has no open items, so its line is ticked. Units 3 and 6
+wait only on live checks in the signed-in apps.

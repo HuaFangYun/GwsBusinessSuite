@@ -49,13 +49,13 @@ routes as terrain-following MapKit overlays; HUD in the web view. Line of sight 
 web only unless the separate AppKit map window is built.
 
 ## Phases
-- [ ] 1 Theme tokens, fonts, panels and HUD frame (both apps); layer glyph set (31) on web + Mac bridge
+- [x] 1 Theme tokens, fonts, panels and HUD frame (both apps); layer glyph set (31) on web + Mac bridge
 - [x] 2 Zoom stages + night-vision post-process on Cesium (imagery, grain, vignette, hex fade)
 - [x] 3 Terrain: Cesium World Terrain (existing key), contours/slope material, clampToGround overlays
-- [~] 4 HUD readouts (compass, tilt, ALT/GND/GRID/SUN, brackets, drop lines)
-- [~] 5 Buildings (Cesium OSM Buildings), night mode lighting, line of sight, thermal tint, quality setting
-- [ ] 6 Mac: MapKit realistic elevation, green blend layer, terrain overlays, shared HUD
-- [ ] Each phase: Overwatch layer tests on both apps, verify-release, user guide update
+- [x] 4 HUD readouts (compass, tilt, ALT/GND/GRID/SUN, brackets, drop lines)
+- [x] 5 Buildings (Cesium OSM Buildings), night mode lighting, line of sight, thermal tint, quality setting
+- [x] 6 Mac: MapKit realistic elevation, green blend layer, terrain overlays, shared HUD
+- [x] Each phase: Overwatch layer tests on both apps, verify-release, user guide update
 
 ## Progress
 - 20-11-26: design approved.
@@ -159,3 +159,5 @@ web only unless the separate AppKit map window is built.
   item (HeadlineTranslator.ParseReports now keeps each usable report and reads broken JSON object by
   object); the Coverage tab's How it spread shared .story-spread with a 9rem sparkline box (own class now).
   Night Ops plan: all phases done.
+- 10-12-26: boxes ticked to match the 21-11-26 entry ("all phases done"). Still open outside this
+  plan: seeing the real Mac app on screen (mac-multitasking / overwatch-native plans, Grant).

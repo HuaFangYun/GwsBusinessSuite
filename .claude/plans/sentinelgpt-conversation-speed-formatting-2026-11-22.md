@@ -130,9 +130,24 @@ Confirm, Undo, durable-job, Mac-first routing and verified-completion safeguards
       and responsive targets were not supplied. The first full-suite run had one unrelated
       Overwatch idle-frame timing failure; its exact test passed immediately on rerun, followed by
       the clean full gate.
-- [ ] Unit 2: faster first response and lower turn latency.
-- [ ] Unit 3: answer presentation and responsive polish.
-- [ ] Final cross-unit browser/responsive validation and commit-message recommendation.
+- [x] Unit 2 (10-12-26, Claude): every agent round streams (`IOllamaService.ChatStreamAsync`, a
+      default that wraps `ChatAsync`; real streaming in `OllamaService`, Mac-first in
+      `FailoverOllamaService` with the existing "no switching machines after visible text" rule,
+      forwarded by `BackupModelOllamaService` and `BrowserLocalOllamaService` when server-only).
+      The runner sends `SentinelAgentDraft` at most every 120 ms; a round that ends in tool calls
+      takes its draft back, and calls still run once, after the whole round. The finished answer
+      (figures checked, completion verified) replaces the draft. Each turn logs context, first-text
+      and total ms ("SentinelGPT turn on ..."). The panel reuses a good local-model probe for 30 s.
+      Not done, on purpose: concurrent context reads. SQLite runs them synchronously on one shared
+      context, so separate scopes would add connections for little; read the new turn timings in
+      /admin/logs first. No classifier call was added (acceptance rule).
+- [x] Unit 3 (10-12-26, Claude): answer Markdown typography (headings, blockquotes, inline code,
+      links), code and tables scroll inside the answer, forced-colors borders, a finished turn's
+      steps fold behind "What I checked (n)", and the streaming answer is `aria-busy` until done so
+      screen readers read it once. Sources: the unit 1 prompt already puts links beside claims;
+      links are now underlined. Guards: `SentinelGptAnswerPresentationGuardTests`.
+- [ ] Final browser/responsive look at narrow, tablet and desktop with a signed-in session (not
+      possible from here without a local audit login); release gate run 10-12-26.
 
 ## Handoff rules
 

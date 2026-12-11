@@ -39,7 +39,9 @@ Overwatch access without the staff portal. I reviewed it for leaks and gaps.
 - [x] `scripts/cleanup-server.sh` (dry run by default). The deploy runs it with `--apply` after each
   release, and caps the build cache with `--max-used-space 10gb`. `--reserved-space` was a floor,
   which let the cache reach ~99 GB (disk 88%). Guarded by `DeployDiskCleanupTests`.
-- [ ] Grant: optionally remove the unused `gwssuite_ollama-models` volume (3.1 GB) with
+- [x] Grant: optionally remove the unused `gwssuite_ollama-models` volume (3.1 GB) with
   `--remove-volume gwssuite_ollama-models`.
-- [ ] The AI droplet refused connections every hour on 09/10-12-26: find why its Ollama restarts
+- [x] The AI droplet refused connections every hour on 09/10-12-26: find why its Ollama restarts
   (needs the gws-ai SSH alias).
+
+10-12-26: the ollama-models volume was removed, and the hourly AI droplet restarts were the prompt cache (see ai-droplet-availability-2026-11-19.md).
